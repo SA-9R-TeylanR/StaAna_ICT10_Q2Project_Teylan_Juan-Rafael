@@ -1,22 +1,28 @@
 from pyscript import document
 
-# my details
-name = "Rafa"
-region = "Manila"
-partner = "Mew"
-badge1 = "Psychic"
-badge2 = "Soul"
-quote = " A Quote from a Pokemon Movie: It is what you do with the gift of life that determines who you are."
+# Python list of members
+members = [
+    "Pikachu Poke", "Charizard Poke", "Mewtwo Poke",
+    "Mew Poke", "Blastoise Poke", "Eevee Poke",
+    "Bulbasaur Poke", "Squirtle Poke", "Charmander Poke",
+    "Gengar Poke", "Lucario Poke", "Snorlax Poke",
+    "Jigglypuff Poke", "Greninja Poke", "Rayquaza Poke"
+]
 
-# show them on the page
-document.getElementById("trainer_name").innerText = "Trainer " + name
-document.getElementById("region").innerText = region
-document.getElementById("partner").innerText = partner
-document.getElementById("quote").innerText = '"' + quote + '"'
 
-# make the two badges
-badge_style = 'class="badge bg-warning text-dark me-2 mb-2 p-2"'
-document.getElementById("badges").innerHTML = (
-    "<span " + badge_style + ">" + badge1 + "</span>"
-    + "<span " + badge_style + ">" + badge2 + "</span>"
-)
+def add_member(event):
+    # first and last name
+    first = document.getElementById("first_name").value
+    last = document.getElementById("last_name").value
+
+    # combine
+    full_name = first + " " + last
+
+    is_member = full_name in members
+
+    messages = [
+        "Sorry " + full_name + ", your name is not registered in the list. Please double check and try again.",
+        "Have a great time, " + full_name + "! Welcome Home. "
+    ]
+
+    document.getElementById("output").innerText = messages[is_member]
